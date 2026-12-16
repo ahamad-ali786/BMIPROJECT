@@ -40,6 +40,7 @@ public class ChatServlet extends HttpServlet {
     private static final int MAX_MESSAGE_CHARS = 3_000;
     private static final int MAX_HISTORY_MESSAGES = 10;
     private static final int MAX_REQUESTS_PER_MINUTE = 20;
+    private static final int HTTP_TOO_MANY_REQUESTS = 429;
     private static final long RATE_WINDOW_MILLIS = Duration.ofMinutes(1).toMillis();
     private static final Map<String, RateWindow> RATE_WINDOWS = new HashMap<>();
 
@@ -68,7 +69,7 @@ public class ChatServlet extends HttpServlet {
         }
 
         if (isRateLimited(request.getRemoteAddr())) {
-            sendError(response, HttpServletResponse.SC_TOO_MANY_REQUESTS,
+            sendError(response, HTTP_TOO_MANY_REQUESTS,
                     "Too many questions were sent. Wait a minute and try again.");
             return;
         }
@@ -332,7 +333,7 @@ public class ChatServlet extends HttpServlet {
         if (upstreamStatus == HttpServletResponse.SC_UNAUTHORIZED || upstreamStatus == HttpServletResponse.SC_FORBIDDEN) {
             sendError(response, HttpServletResponse.SC_BAD_GATEWAY,
                     "The server's AI key was rejected. Check OPENAI_API_KEY in the server settings.");
-        } else if (upstreamStatus == HttpServletResponse.SC_TOO_MANY_REQUESTS) {
+        } else if (upstreamStatus == HTTP_TOO_MANY_REQUESTS) {
             sendError(response, HttpServletResponse.SC_SERVICE_UNAVAILABLE,
                     "The AI service has reached a usage limit. Try again later or check the API account's billing settings.");
         } else {

@@ -44,15 +44,28 @@
    <h3 id="userDisplay"></h3>
 
 
-            <form class="d-flex ms-auto" role="search" >
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                <button class="btn btn-outline-success" type="submit">Search</button>
+            <form class="d-flex ms-auto ai-search-form" role="search" id="chatSearchForm">
+                <input class="form-control me-2" type="search" id="chatQuestion"
+                    placeholder="Ask anything..." aria-label="Ask the AI assistant" maxlength="3000" />
+                <button class="btn btn-outline-success" id="chatSearchButton" type="submit">Ask</button>
             </form>
         </div>
     </div>
 
 
 </nav>
+
+<section class="ai-chat-panel" id="aiChatPanel" aria-label="AI assistant" hidden>
+    <div class="ai-chat-heading">
+        <div>
+            <h2>AI assistant</h2>
+            <p>Ask a question. Answers include links to web sources.</p>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary" id="newChatButton" type="button">New chat</button>
+    </div>
+    <div class="ai-chat-messages" id="chatMessages" aria-live="polite" aria-relevant="additions"></div>
+    <p class="ai-chat-status" id="chatStatus" role="status" aria-live="polite"></p>
+</section>
 
 
 <div class="box ">
@@ -109,6 +122,7 @@
     </script>
 
     <script src="./main.js"></script>
+    <script src="./ai-chat.js"></script>
 
 <script>
 const isLoggedIn = localStorage.getItem("isLoggedIn");
